@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Haftalik jadval</h1>
+  <p class="note">Sport zali tizimi: mashg'ulot turlari, murabbiylar jadvali, abonement sotib olish, guruh mashg'ulotlariga yozilish va davomat. Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi.</p>
+</section>
+<div class="timetable">
+  {% regroup items by starts_at|date:"Y-m-d" as days %}
+  {% for day in days %}
+    <section class="day">
+      <h2>{{ day.list.0.starts_at|date:"l" }}<small>{{ day.list.0.starts_at|date:"d.m" }}</small></h2>
+      {% for item in day.list %}
+        <article class="slot kind-{{ item.workout.kind }}">{% include "_card.html" %}</article>
+      {% endfor %}
+    </section>
+  {% empty %}
+    <p>Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<p class="time">{{ item.starts_at|time:"H:i" }}<span>{{ item.workout.duration }} daq</span></p>
+<h3>{{ item.workout.name }}</h3>
+<p class="meta">{{ item.trainer.username }} &middot; {{ item.get_room_display }}</p>
+<div class="places" style="--fill: {% widthratio item.free_places item.capacity 100 %}%"><i></i></div>
+<p class="free">Bo'sh joy: <b>{{ item.free_places }}</b> / {{ item.capacity }}</p>

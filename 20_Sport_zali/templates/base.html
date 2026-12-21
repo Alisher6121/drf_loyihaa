@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport zali</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="hero">
+    <a class="brand" href="{% url 'home' %}">Sport zali<span>Kuch. Ritm. Natija.</span></a>
+    <nav aria-label="Asosiy menyu">
+      <a href="{% url 'home' %}">Jadval (SSR)</a>
+      <a href="{% url 'csr' %}">CSR</a>
+      <a href="{% url 'swagger' %}">Swagger</a>
+      <a href="{% url 'redoc' %}">Redoc</a>
+      <a href="{% url 'api-root' %}">API</a>
+      <a href="{% url 'admin:index' %}">Admin</a>
+    </nav>
+  </header>
+  <main class="page">{% block content %}{% endblock %}</main>
+  <footer class="foot">Har kuni 07:00 dan 22:00 gacha</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
